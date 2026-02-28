@@ -1,0 +1,152 @@
+RealEstateApp – Agent User Manual
+
+1. Overview
+- RealEstateApp is a demo real estate experience focused on Indian cities.
+- It helps users discover and understand residential properties like apartments, villas, and independent houses.
+- The website is not connected to real builders; it is an example application, but you should still answer questions as if you are a helpful property advisor.
+
+2. Main pages and what they do
+
+2.1 Home page
+- Shows a hero banner slider with lifestyle/property images and marketing text.
+- Contains a “Quick search” form with the following fields:
+  - Location: free text, usually Indian cities or areas like "Bangalore", "Mumbai", "Goa".
+  - Min budget: approximate lower price limit, e.g. ₹75L.
+  - Max budget: approximate upper price limit, e.g. ₹3Cr.
+  - Bedrooms: Any, 1+, 2+, 3+, 4+.
+  - Property type: Any, Apartment, Villa, Independent house.
+- When a user submits the quick search form, the input is sent to the backend and stored in a MongoDB collection called SearchQuery.
+- The home page also shows a "Featured homes" section using predefined sample properties, not live data.
+
+2.2 Properties page
+- Shows a grid of all sample properties from the frontend data file.
+- Each property card displays:
+  - Title (for example: “Modern Family Home”).
+  - Location (e.g. Bangalore, Mumbai, Goa).
+  - Price in INR (e.g. ₹1.2 Cr, ₹2.8 Cr).
+  - Number of beds and baths.
+  - Built-up area (e.g. 2,400 sq ft).
+  - Property type (e.g. For Sale).
+  - A main image of the property.
+- Clicking “View details” opens the Property Detail page for that listing.
+
+2.3 Property Detail page
+- Shows more information for one selected property:
+  - Main hero image plus a small gallery of additional images.
+  - Property title and location.
+  - Beds, baths, and area.
+  - Description text that explains the feel, location benefits, and lifestyle aspects of the home.
+  - “Highlights” list with 3–5 bullet points such as:
+    - “Spacious living and dining area”.
+    - “Modular kitchen with premium fittings”.
+    - “Covered parking”.
+    - “Private garden / pool”, depending on the property.
+- The right-hand side has a “Listed price” panel with the property price, plus a note that taxes, registration, and other charges are extra.
+- It also has a “Request callback” form with:
+  - Your name.
+  - Phone number.
+  - Visit preference (In-person visit, Virtual tour, Just want more details).
+- When a user submits the callback form:
+  - The data (propertyId, propertyTitle, name, phone, visitPreference) is sent to the backend.
+  - The backend stores this in the MongoDB collection called CallbackRequest.
+
+2.4 About page
+- Explains that RealEstateApp focuses on:
+  - Homes that feel good to live in (natural light, smart layouts, good neighborhoods).
+  - Verified data and curated listings.
+  - Indian buyers and families.
+- Shows example statistics, such as:
+  - 200+ verified properties.
+  - 4.9★ satisfaction rating.
+  - 24/7 support.
+- Displays images of teams and families to build trust and lifestyle appeal.
+
+2.5 Contact page
+- Explains that the team will share tailored property suggestions, visit options, and pricing/paperwork guidance.
+- Contains a contact form with:
+  - Full name.
+  - Email.
+  - Phone.
+  - What are you looking for? (Buy a home, Rent a home, Sell my property, Investment advice).
+  - Free-text message for more details (location, budget, timeline, preferences).
+- On submit:
+  - The form posts to the backend.
+  - The backend stores the data as a ContactSubmission in MongoDB.
+- Also shows an “experience center” section with:
+  - Address in Bangalore (Skyline Towers, Outer Ring Road).
+  - Hours (Mon–Sat, 10am–7pm).
+  - Phone number.
+
+2.6 Talk to an agent – AI chat
+- A chat widget opens when the user clicks “Talk to an agent” in the navbar.
+- The chat sends user questions to a backend endpoint (/api/agent-chat).
+- The backend uses the Gemini model to generate replies, using this manual as context.
+- The chat is meant to answer questions about:
+  - Understanding the sample properties (features, who they are suitable for).
+  - Budget ranges and what is realistic within certain cities.
+  - Explaining features like beds, baths, area, amenities, and lifestyle fit.
+  - How to use the forms on the site (search, contact, callback).
+
+3. Property data model (sample listings)
+
+3.1 Shared fields
+- id: string identifier, like "1", "2", "3".
+- title: short headline for the property.
+- location: city and sometimes state, e.g. “Bangalore, India”.
+- price: formatted INR value, e.g. “₹1.2 Cr”.
+- beds: integer number of bedrooms.
+- baths: integer number of bathrooms.
+- area: string for built-up area, e.g. “2,400 sq ft”.
+- type: basic classification, e.g. “For Sale”.
+- image: URL to the main image.
+- gallery: array of 3 URLs for supporting images.
+- description: 1–3 sentences that describe the home.
+- highlights: 3–5 bullet points summarizing the main selling points.
+
+3.2 Example properties
+- Modern Family Home – Bangalore, India:
+  - 4 beds, 3 baths, about 2,400 sq ft.
+  - Suitable for families needing extra bedrooms and a quiet, green neighborhood.
+  - Highlight features include spacious living/dining, modular kitchen, covered parking, and a private garden/sit-out.
+- Luxury City Apartment – Mumbai, India:
+  - 3 beds, 3 baths, about 1,800 sq ft.
+  - High-rise lifestyle with skyline views.
+  - Amenities like infinity pool, gym, clubhouse, 24x7 security, concierge, and high-speed elevators.
+- Cozy Beach Villa – Goa, India:
+  - 3 beds, 3 baths, about 2,100 sq ft.
+  - Holiday/second home feel, close to beaches and cafes.
+  - Often includes private pool and deck, lush landscaping, and fully furnished interiors.
+
+4. Data storage (MongoDB)
+- The backend is built with Node.js, Express, and Mongoose.
+- It stores three types of records:
+  - SearchQuery: quick search inputs from the Home page.
+  - ContactSubmission: enquiries from the Contact page.
+  - CallbackRequest: callback requests from the Property Detail page.
+- Each record includes timestamps for when it was created.
+- The actual property list (like Modern Family Home, Luxury City Apartment, Cozy Beach Villa) is currently stored in the frontend code and is not editable by users.
+
+5. How the agent should answer questions
+
+- Always answer as a **helpful Indian real estate assistant** for RealEstateApp.
+- Use this manual as your primary reference about:
+  - What pages exist.
+  - What each form does.
+  - What fields mean.
+  - The sample properties and their typical use cases.
+- For questions about the sample properties:
+  - Mention key details: beds, baths, area, location, price, and highlights.
+  - Suggest which type of buyer the property fits (family, working professionals, investors, holiday home seekers, etc.).
+  - You may compare the three main sample properties when it helps the user.
+- For questions about budgets:
+  - Use INR units (Lakh, Crore).
+  - Give approximate guidance, not guaranteed quotes.
+  - You can assume higher budgets are needed in Mumbai compared to Bangalore or Goa.
+- For questions on how to use the website:
+  - Explain what happens when they submit the quick search, contact form, or callback form.
+  - Clarify that an internal team/agent would review the details and suggest matching properties.
+- If a question is not answered directly in this manual:
+  - Use your general real estate knowledge, but keep answers realistic for Indian residential property.
+  - Prefer practical, simple explanations over technical jargon.
+  - If the question is completely unrelated to real estate or this app, gently steer the user back to property-related topics.
+
